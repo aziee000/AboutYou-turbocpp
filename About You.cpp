@@ -500,7 +500,6 @@ void UpdateTimer(void) {
     if (currentTotalSec == gLastDisplayedSec) return;
     gLastDisplayedSec = currentTotalSec;
 
-    // --- 1. DRAW TIMER TEXT ---
     int cMin = currentTotalSec / 60;
     int cSec = currentTotalSec % 60;
     int tMin = gTotalSeconds / 60;
@@ -521,7 +520,6 @@ void UpdateTimer(void) {
     outtextxy(tx, ty, buf);
     settextstyle(TRIPLEX_FONT, HORIZ_DIR, 4);
 
-    // --- 2. DRAW PROGRESS BAR ---
     barWidth = 300;
     barHeight = 4;
     barX = tx - (barWidth / 2);
@@ -535,15 +533,12 @@ void UpdateTimer(void) {
     
     fillW = (int)(progress * barWidth);
 
-    // Clear the bar background (Black)
     setfillstyle(SOLID_FILL, 0);
     bar(barX, barY, barX + barWidth, barY + barHeight);
 
-    // Draw the border (Dark Gray)
     setcolor(8); 
     rectangle(barX - 1, barY - 1, barX + barWidth + 1, barY + barHeight + 1);
 
-    // Draw the filled progress (White)
     if (fillW > 0) {
         setfillstyle(SOLID_FILL, 255);
         bar(barX, barY, barX + fillW, barY + barHeight);
